@@ -1,78 +1,117 @@
 # ai-naming-rules
 
-让 **Claude Code / Codex** 等 AI 编码工具在生成文件时，自动遵守一套统一的「文件命名规范」。
-配好之后，AI 就不会再随手起名 `报告.md`、`report-final(1).js` 这种乱名字了。
+让 **Claude Code / Codex** 等 AI 工具在新建、保存、导出文件时，自动遵守一套统一的「文件命名与存放规范」。
+配好之后，AI 不会再随手起 `报告.md`、`final(1).xlsx` 这种乱名字，文件也不会到处乱放。
+
+> 这是一个**技能（Skill）**：一份写给 AI 看的「做事说明书」。AI 在要保存文件时，会自动拿出来照着做。
 
 ---
 
-## 📦 这个仓库里有什么
+## 📦 仓库里有什么
 
-| 文件 | 给谁读 |
+| 路径 | 是什么 |
 |---|---|
-| `CLAUDE.md` | Claude Code 自动读取 |
-| `AGENTS.md` | Codex 自动读取 |
-
-> 两个文件内容**完全一样**，只是不同工具读不同的文件名。
+| `skills/file-naming-convention/SKILL.md` | 技能本体，规范全文都在这里 |
+| `.claude-plugin/` | 插件配置，让 Claude Code 能用命令一键安装 |
+| `README.md` | 本说明 |
 
 ---
 
-## ⬇️ 第一步：把仓库下载到新电脑
+## 📖 规范速览
 
-**方法一（最简单，不用敲命令，推荐）**
-1. 打开本仓库的 GitHub 页面；
-2. 点绿色的 **「Code」** 按钮 → **「Download ZIP」**；
-3. 把下载的压缩包**解压**出来，得到 `CLAUDE.md`、`AGENTS.md` 两个文件。
+**1. 两个区，各放各的**
 
-**方法二（会用命令行的话）**
-```bash
-git clone https://github.com/herongxing888/ai-naming-rules.git
+```
+<项目根目录>/
+├── 交付文档/        # 给人看的成品，中文命名
+└── _archive/        # 过程文件，全英文命名
+    ├── records/     # 过程稿、记录、参考资料
+    ├── logs/        # 运行日志
+    └── env/         # AI 运行环境、脚本、中间数据
 ```
 
----
+**2. 交付文档（Excel / Word / Markdown / PPT / PDF 等）**：`日期-任务简称-文件内容-版本号`
 
-## 🛠️ 第二步：安装（二选一）
+- 例：`20260623-押金留存-留存趋势分析-V1.0.xlsx`
+- 日期 8 位不加符号；四段之间用半角 `-` 连接。
 
-### 安装方式 A：全局生效（推荐，所有项目都自动套用）
+**3. 非交付文件（代码、配置、日志、中间数据）**：全英文、小写，用 `-` 或 `_`，不含中文和空格
 
-把内容放进这两个「总则文件」里。以 **Windows** 为例（把 `你的用户名` 换成你电脑的用户名）：
+- 例：`retention-analysis.py`、`run-20260623.log`
 
-| 把这个文件的内容 | 放到这里 |
-|---|---|
-| `CLAUDE.md` | `C:\Users\你的用户名\.claude\CLAUDE.md` |
-| `AGENTS.md` | `C:\Users\你的用户名\.codex\AGENTS.md` |
+**4. 版本号**：从 `V1.0` 开始；小修小补 +0.1，大改或结论变化升主版本（`V1.x → V2.0`）；旧版本原地保留，新旧并存。
 
-- 如果目标文件**已经存在**：把内容**追加到文件末尾**（不要删掉原来的内容）。
-- 如果目标文件**不存在**：直接把本仓库的文件复制过去、改成对应名字即可。
-
-> Mac / Linux 对应路径是 `~/.claude/CLAUDE.md` 和 `~/.codex/AGENTS.md`。
-
-### 安装方式 B：只给某一个项目生效
-
-把 `CLAUDE.md` 和 `AGENTS.md` 两个文件，直接**复制到那个项目的根目录**（和项目代码放一起）即可。
+完整规则见 [`skills/file-naming-convention/SKILL.md`](skills/file-naming-convention/SKILL.md)。
 
 ---
 
-## ✅ 第三步：验证是否生效
+## 🛠️ 安装（三种方式选一种，不要重复装）
 
-打开 Claude 或 Codex，让它新建一个文件，比如说：
+### 方式 A：Claude Code 一键安装（推荐）
 
-> 「帮我新建一个处理用户登录的工具文件」
+打开终端（Windows 按 `Win` 键搜「PowerShell」打开），依次输入下面两条命令，每条输完按回车：
 
-如果规范生效了，它会命名成 `user-login-helper.ts` 这种规范名，
-而**不是** `UserLoginHelper.ts` 或 `用户登录.ts`。
+```bash
+claude plugin marketplace add herongxing888/ai-naming-rules
+claude plugin install file-naming-convention@ai-naming-rules
+```
+
+- 第一条：告诉 Claude Code 去哪里找这个插件。
+- 第二条：安装插件，所有项目都生效。
+
+装完**关掉 Claude Code 再重新打开**即可。
+
+### 方式 B：Claude Code 手动复制
+
+1. 在本仓库页面点绿色 **「Code」** 按钮 → **「Download ZIP」**，下载后解压。
+2. 把解压出来的 `skills/file-naming-convention` **整个文件夹**复制到：
+   `C:\Users\你的用户名\.claude\skills\`
+   （Mac / Linux 是 `~/.claude/skills/`；`.claude` 文件夹默认隐藏，需要先打开「显示隐藏的项目」。）
+3. 重新打开 Claude Code。
+
+### 方式 C：Codex
+
+同方式 B，只是把文件夹复制到：
+`C:\Users\你的用户名\.codex\skills\`（Mac / Linux 是 `~/.codex/skills/`）。
 
 ---
 
-## 📖 规范长什么样（速览）
+## 💡 可选：让它每次都生效
 
-- **代码文件**：全小写 + 连字符（kebab-case），如 `user-login-helper.ts`；测试文件加 `.test`；禁止日期/版本号/`final`/`(1)`。
-- **文档/图片**：重要文档带日期前缀 `YYYY-MM-DD-描述.md`；截图用「对象-用途」如 `homepage-login.png`。
-- **通用**：不用空格、名字能自解释、文件夹也全小写加连字符。
+技能是 AI「觉得用得上」时才拿出来的。想让它**每次保存文件都必用**，可以在全局总则文件末尾加一段：
 
-完整规则见 `CLAUDE.md`。
+- Claude Code：`C:\Users\你的用户名\.claude\CLAUDE.md`
+- Codex：`C:\Users\你的用户名\.codex\AGENTS.md`
+
+```markdown
+## 文件命名与存放（始终生效）
+- 完成任务需要新建/保存/导出文件或文件夹时，必须遵守命名规范技能：`file-naming-convention`。
+- 核心：交付文档放 `交付文档/`、中文名、格式 `日期-任务简称-文件内容-版本号`；代码/日志/AI 环境等非交付文件放 `_archive/`、全英文名。
+```
+
+文件不存在就新建一个；已经存在就把这段加到末尾，不要删掉原来的内容。
+
+---
+
+## ✅ 验证是否生效
+
+打开 Claude Code 或 Codex，说一句：
+
+> 「帮我把这次的分析结果整理成一份 Excel 报告。」
+
+生效的话，文件会出现在 `交付文档/` 里，名字类似 `20261130-用户分析-分析报告-V1.0.xlsx`。
+
+---
+
+## 🕘 更新记录
+
+| 版本 | 日期 | 变化 |
+|---|---|---|
+| V2.0 | 2026-11-30 | 改为技能格式，支持一键安装；规则改为「交付文档中文命名 + 版本号、过程文件英文命名」 |
+| V1.0 | 2026-06-06 | 第一版：放进 CLAUDE.md / AGENTS.md 的总则（代码用短横线命名、禁止版本号）。已被 V2.0 取代，可在提交历史里找回 |
 
 ---
 
 ## ⚠️ 小提示
 
-这是「软约束」——AI 会尽力遵守，绝大多数情况没问题，但不是 100% 强制。偶尔不规范时，提醒它一句即可。
+这是「软约束」：AI 会尽力遵守，绝大多数情况没问题，但不是 100% 强制。偶尔不规范时，提醒它一句即可。
