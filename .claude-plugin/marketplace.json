@@ -1,11 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "ai-naming-rules",
+  "name": "file-naming-convention",
   "owner": {
     "name": "herongxing888",
     "url": "https://github.com/herongxing888"
   },
-  "description": "让 Claude Code / Codex 生成文件时自动遵守统一的文件命名与存放规范。",
+  "description": "让 Claude Code / Codex / ChatGPT 生成文件时自动遵守统一的文件命名与存放规范。",
   "plugins": [
     {
       "name": "file-naming-convention",
