@@ -1,12 +1,12 @@
 {
   "name": "file-naming-convention",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "文件与文件夹命名规范：交付文档中文命名「日期-任务简称-文件内容-版本号」放 交付文档/，代码/日志/AI 环境等非交付文件全英文命名放 _archive/。",
   "author": {
     "name": "herongxing888",
     "url": "https://github.com/herongxing888"
   },
-  "homepage": "https://github.com/herongxing888/ai-naming-rules",
-  "repository": "https://github.com/herongxing888/ai-naming-rules",
-  "keywords": ["file-naming", "naming-convention", "skill", "claude-code", "codex"]
+  "homepage": "https://github.com/herongxing888/file-naming-convention",
+  "repository": "https://github.com/herongxing888/file-naming-convention",
+  "keywords": ["file-naming", "naming-convention", "skill", "claude-code", "codex", "chatgpt"]
 }
