@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-naming-rules",
+  "owner": {
+    "name": "herongxing888",
+    "url": "https://github.com/herongxing888"
+  },
+  "description": "让 Claude Code / Codex 生成文件时自动遵守统一的文件命名与存放规范。",
+  "plugins": [
+    {
+      "name": "file-naming-convention",
+      "description": "文件与文件夹命名规范：交付文档中文命名、非交付文件英文命名，规定目录结构和版本号规则。",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
